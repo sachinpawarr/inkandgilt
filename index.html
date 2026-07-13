@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ink &amp; Gilt | Sacred Craft. Permanent Art.</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;family=Oswald:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#2f3131",
+                    "inverse-surface": "#e3e2e2",
+                    "on-primary-fixed": "#241a00",
+                    "on-tertiary-fixed": "#181c22",
+                    "error-container": "#93000a",
+                    "surface-dim": "#121414",
+                    "secondary-container": "#4a4949",
+                    "on-primary": "#3c2f00",
+                    "surface-container-low": "#1a1c1c",
+                    "outline": "#99907c",
+                    "surface-container-lowest": "#0d0e0f",
+                    "surface-variant": "#343535",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "primary-container": "#d4af37",
+                    "inverse-primary": "#735c00",
+                    "on-error": "#690005",
+                    "on-primary-container": "#554300",
+                    "tertiary-container": "#b0b3bc",
+                    "on-background": "#e3e2e2",
+                    "on-tertiary-fixed-variant": "#43474e",
+                    "on-surface-variant": "#d0c5af",
+                    "surface-container-highest": "#343535",
+                    "primary": "#f2ca50",
+                    "primary-fixed-dim": "#e9c349",
+                    "background": "#121414",
+                    "tertiary": "#ccced7",
+                    "outline-variant": "#4d4635",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-secondary-fixed-variant": "#474646",
+                    "error": "#ffb4ab",
+                    "surface-container": "#1e2020",
+                    "on-surface": "#e3e2e2",
+                    "tertiary-fixed-dim": "#c3c6cf",
+                    "on-primary-fixed-variant": "#574500",
+                    "tertiary-fixed": "#dfe2eb",
+                    "on-secondary-container": "#bab8b7",
+                    "secondary": "#c8c6c5",
+                    "surface": "#121414",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-error-container": "#ffdad6",
+                    "surface-tint": "#e9c349",
+                    "surface-bright": "#383939",
+                    "on-tertiary-container": "#41454d",
+                    "primary-fixed": "#ffe088",
+                    "on-secondary": "#313030",
+                    "surface-container-high": "#292a2a",
+                    "on-tertiary": "#2d3137"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "margin-mobile": "20px",
+                    "unit": "8px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Oswald"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-xl": ["Oswald"],
+                    "headline-md": ["Oswald"],
+                    "headline-lg-mobile": ["Oswald"],
+                    "label-sm": ["JetBrains Mono"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "600" }],
+                    "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                    "headline-xl": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                    "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                    "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                    "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                    "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-rows: 200px;
+            gap: 1.5rem;
+        }
+        .masonry-item-tall { grid-row: span 2; }
+        .masonry-item-wide { grid-column: span 2; }
+        @media (max-width: 768px) {
+            .masonry-item-wide { grid-column: span 1; }
+        }
+        .ghost-border {
+            border: 0.5px solid rgba(255, 255, 255, 0.08);
+        }
+        .ghost-border:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+        .dotted-divider {
+            background-image: radial-gradient(circle, #4d4635 1px, transparent 1px);
+            background-size: 8px 1px;
+            background-repeat: repeat-x;
+            height: 1px;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #121414; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<div class="noise-overlay"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-outline-variant/30">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="text-headline-md font-headline-md font-bold text-primary tracking-tight">Ink &amp; Gilt</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#gallery">Gallery</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#artists">Artists</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#services">Services</a>
+<button class="bg-primary text-on-primary px-6 py-2 font-label-sm text-label-sm uppercase tracking-widest active:scale-95 transition-all duration-150">Book Now</button>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<!-- STITCH_SHADER_START:ANIMATION_3 class="absolute inset-0 w-full h-full opacity-60" -->
+<div class="absolute inset-0 w-full h-full opacity-60" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_3" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_3');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+varying vec2 v_texCoord;
+
+// Simplified noise for ink/smoke effect
+float hash(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    float a = hash(i);
+    float b = hash(i + vec2(1.0, 0.0));
+    float c = hash(i + vec2(0.0, 1.0));
+    float d = hash(i + vec2(1.0, 1.0));
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(a, b, u.x) + (c - a) * u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+}
+
+float fbm(vec2 p) {
+    float v = 0.0;
+    float a = 0.5;
+    vec2 shift = vec2(100.0);
+    for (int i = 0; i < 4; ++i) {
+        v += a * noise(p);
+        p = p * 2.0 + shift;
+        a *= 0.5;
+    }
+    return v;
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Background color: Deep Charcoal/Navy
+    vec3 color1 = vec3(0.04, 0.05, 0.06); // Deep Charcoal
+    vec3 color2 = vec3(0.01, 0.02, 0.03); // Deepest Navy
+    
+    float n = fbm(uv * 3.0 + u_time * 0.1);
+    n += fbm(uv * 5.0 - u_time * 0.05) * 0.5;
+    
+    // Mix background colors
+    vec3 bg = mix(color1, color2, n);
+    
+    // Subtle Gold highlights for "Ink" feel
+    vec3 gold = vec3(0.83, 0.68, 0.21); // Metallic Gold
+    float inkIntensity = smoothstep(0.4, 0.8, n);
+    vec3 finalColor = mix(bg, gold * 0.1, inkIntensity);
+    
+    // Vignette
+    float vig = 1.0 - smoothstep(0.4, 1.2, length(uv - 0.5));
+    finalColor *= vig;
+
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_3 -->
+<div class="relative z-10 text-center px-margin-mobile">
+<div class="font-label-sm text-label-sm text-primary mb-4 tracking-[0.4em] uppercase">Sacred Craft. Permanent Art.</div>
+<h1 class="font-headline-xl text-headline-xl mb-8 leading-tight">Where Ink Meets <br/><span class="text-primary italic">Sacred Craft</span></h1>
+<div class="flex flex-col md:flex-row items-center justify-center gap-6 mt-12">
+<button class="w-full md:w-auto bg-primary text-on-primary px-10 py-4 font-label-sm text-label-sm uppercase tracking-widest hover:bg-primary-fixed-dim transition-all">Book Your Session</button>
+<button class="w-full md:w-auto border border-primary text-primary px-10 py-4 font-label-sm text-label-sm uppercase tracking-widest hover:bg-primary/10 transition-all">View Portfolio</button>
+</div>
+</div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 animate-bounce opacity-50">
+<div class="font-label-sm text-label-sm tracking-widest vertical-rl">SCROLL</div>
+<span class="material-symbols-outlined text-primary">keyboard_double_arrow_down</span>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-5 space-y-8">
+<span class="font-label-sm text-label-sm text-primary tracking-widest">THE SACRED CRAFT</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg">Philosophy of the Permanent</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        At Ink &amp; Gilt, we view the skin not just as a surface, but as a living chronicle. Our studio is founded on the principle that a tattoo is more than ink; it is a ritual of identity, a mark of survival, and a masterpiece of personal architecture.
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant/70">
+                        We blend the raw, ancient roots of tattoo culture with the meticulous precision of a luxury atelier. Every stroke is intentional. Every design is a legacy.
+                    </p>
+</div>
+<div class="md:col-start-7 md:col-span-6 relative aspect-square group">
+<div class="absolute -inset-4 border border-outline-variant/30 translate-x-4 translate-y-4 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-700"></div>
+<div class="w-full h-full bg-surface-container-low overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transition-transform duration-1000 group-hover:scale-110 grayscale-[0.3]" data-alt="A luxurious, minimalist tattoo studio interior with high ceilings, exposed brick, and antique gold furniture. The space is illuminated by soft, moody dramatic lighting, featuring professional tattoo chairs and sterilized equipment in a gallery-like setting. The aesthetic is dark, moody, and premium, with charcoal walls and subtle gold accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDPoFWBx0EbWmb-Pk8hyOl16ACMueh0i_nq5LDAzthcPaWQCqmuSjKVk3sTt8oyHkurOyFpD68IiqxSy-tpE0ow3X444VnrMIYF3d7cOhxu7jQ3ak7ABrVyqsKMnrBoUnk_Tr9JLb11RWunarmaai0iPrvsWPwsG0q8R-q-4Us40S7sd1gIABQcl4jTwbvxnWoenCDHIdMlC4ipvRYWhsNnTVWkTr9ynikbWAczI3QIvI_2Pw6Lg8S5c5wgKCeXfFgQIH1WFyDFn3Q')"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Artists Section -->
+<section class="py-32 bg-surface-container-lowest" id="artists">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center mb-20">
+<span class="font-label-sm text-label-sm text-primary tracking-widest">THE COLLECTIVE</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mt-4">Master Artisans</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Artist Card 1 -->
+<div class="group relative bg-surface-container overflow-hidden ghost-border">
+<div class="aspect-[3/4] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Portrait of a professional tattoo artist with intricate sleeve tattoos, wearing a clean black designer apron. They are looking intensely at the camera in a moody, low-light studio environment. High contrast, sharp details, metallic gold lighting highlights, premium aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW_TNQAbm3HrEzIhZXR562rkcgbqXF-zNi1-7wts7q3EdHg0xjJDB0bCwh7WiXGEBUuTec3jh4iSEu8ZVlvi0_2xI4HQFyrdWfFJagdj34nvheTBdjlSDfd-15bvfA3BXVwLXVY_ZXDkc8bqTZ9jM7SCy4_w_fsHg3PbgC66YcJqpkT5AVmsBLVIMTb6u88vyr4sgx0ZsbC4pvp69L-eaVf7rZ9gSE3rlqTFm0uiTonaW1d_33mRB1IX_tMcXLddrbsO5y6qMZFuQ"/>
+</div>
+<div class="p-6">
+<div class="font-label-sm text-[10px] text-primary tracking-widest mb-1">BLACKWORK / ORNAMENTAL</div>
+<h3 class="font-headline-md text-headline-md mb-2">Julian Vane</h3>
+<div class="dotted-divider my-4"></div>
+<p class="font-body-md text-body-md text-on-surface-variant/70 text-sm italic">"Precision in the void."</p>
+</div>
+</div>
+<!-- Artist Card 2 -->
+<div class="group relative bg-surface-container overflow-hidden ghost-border">
+<div class="aspect-[3/4] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A female tattoo artist with refined style, focus on her work, holding a modern tattoo machine. The lighting is focused and cinematic, highlighting her concentration. Studio background is dark and blurred. Minimalist, edgy, and high-end artistic vibes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVTS3gvIwvDLKuDu-NTw14fNoOBhqM9vb5xZYz1RjMoxTeTvqT1dDcpoN6lZ13xjurpcNXrrAHZ0j9jSu-hJdK4kOaFKJA6XXMn77rgLuVmzV9boPbpHKIw3eClHCxsFocjXlRi9sE_XA2kqQz6QrOUxkBQi2mFZhhtOi_albdu4WQg775tQaQqaLx4W66oyHvfUhdBF0oenyAAz8APDkwwVaINhuOyNIhKMlHMWlv9L9C1ZniwXfALtjruKh1zfr7pzG5aDIMgw0"/>
+</div>
+<div class="p-6">
+<div class="font-label-sm text-[10px] text-primary tracking-widest mb-1">FINE LINE / BOTANICAL</div>
+<h3 class="font-headline-md text-headline-md mb-2">Elena Rossi</h3>
+<div class="dotted-divider my-4"></div>
+<p class="font-body-md text-body-md text-on-surface-variant/70 text-sm italic">"Whispers on the skin."</p>
+</div>
+</div>
+<!-- Artist Card 3 -->
+<div class="group relative bg-surface-container overflow-hidden ghost-border">
+<div class="aspect-[3/4] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Close up of a tattoo artist with a traditional aesthetic, rugged look, and expert hands. He is adjusting his equipment in a moody atelier. The scene is lit with warm, golden tones against a deep charcoal background. Artistic and professional atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm5iiT3M8XtYwwkrGUOxzSKsdzxGe2CKQM9-1kAMfqlEUvMiwFCoZQRiBA-RM0UCeiZDD-wuGdKwm6uPeWM0scc2AxkxwmmJrsfQisH3XnbNk7QRjtUDL_UUz2fMzoJAwhHN9-bb_ebwf9rKu8tu_AZR09E1nY9v4QOQVm0D77aLuXGqGMCat03q9kHggfdIlOxYemucw5jiZUIl4D5h9pVBiqvibnE6zbpBQvoWdSZ2Mm41qHKiGuPA7he5kZCn8wJuPTMSKXqaU"/>
+</div>
+<div class="p-6">
+<div class="font-label-sm text-[10px] text-primary tracking-widest mb-1">TRADITIONAL / BOLD</div>
+<h3 class="font-headline-md text-headline-md mb-2">Marcus Thorne</h3>
+<div class="dotted-divider my-4"></div>
+<p class="font-body-md text-body-md text-on-surface-variant/70 text-sm italic">"Timeless ink, modern grit."</p>
+</div>
+</div>
+<!-- Artist Card 4 -->
+<div class="group relative bg-surface-container overflow-hidden ghost-border">
+<div class="aspect-[3/4] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Expert realism tattoo artist studying a sketch under a high-intensity lamp. The environment is dark and professional, reflecting a master craftsman's studio. Deep blacks, sharp contrasts, and luxury art-house aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABJlgtwyxrviaQ5F9XnP6BJW1VTcjhYTF5J4ShpRFac7KV5mlF7kLUZ6WtDsvFwcm55_8-0YT86wheYVw1D12BlklygFDcscXak0bqEkvIvFQ00SC-8rNDuRPhikSTl3QJdltc9-yreb0UMzMRzeC8yBQOrxp-s0fDOegJbmGMpAVDRz9T_7wlTi68zMpDIZCEOULzaHltgEntNRy8eJ9qy4TcTNfHR2tEH-Bg_mHadgA4enyRDPrqNBC_P7v8zitkUgQH_1EsuxE"/>
+</div>
+<div class="p-6">
+<div class="font-label-sm text-[10px] text-primary tracking-widest mb-1">HYPER REALISM / GREY WASH</div>
+<h3 class="font-headline-md text-headline-md mb-2">Soren Kross</h3>
+<div class="dotted-divider my-4"></div>
+<p class="font-body-md text-body-md text-on-surface-variant/70 text-sm italic">"Breathing life into shadow."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="gallery">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div>
+<span class="font-label-sm text-label-sm text-primary tracking-widest">THE COLLECTION</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mt-4">Permanent Artifacts</h2>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-2 w-full md:w-auto">
+<button class="font-label-sm text-label-sm px-4 py-2 border-b-2 border-primary text-primary whitespace-nowrap">All Work</button>
+<button class="font-label-sm text-label-sm px-4 py-2 text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap">Blackwork</button>
+<button class="font-label-sm text-label-sm px-4 py-2 text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap">Realism</button>
+<button class="font-label-sm text-label-sm px-4 py-2 text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap">Fine Line</button>
+</div>
+</div>
+<div class="masonry-grid">
+<div class="bg-surface-container masonry-item-tall relative overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Extreme close-up of a high-detail blackwork tattoo on a forearm, featuring intricate geometric sacred geometry patterns. The skin texture is visible, the ink is deep black, and the lighting is dramatic side-lighting. Moody, artistic, luxury studio photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbZmA6YXqlShHA1-Pi1Fg5uI1aFeQNwqsrMe1WmukSwFklSbSE-ZgAAhsW7KkQWeKaN5i4_4N9rmf6MWX0KCtL2U3jYvFvrXzdAneTj5jtWcvSy9gsZyxUNtd5eR08x9xQAg3xvPuYMLXkkelVSkOKneVHyUCWcu6LNbvfp_V8lr2L3dPw5Fd26bQaMHOAGTZDJd7BTrzwA-0u-Yz1pvtT9kqScxJGwTSFnA9uhaljTFQ7nEhyQlMhfZYq7chQwtljnQVs237-rsU"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="font-label-sm text-on-primary bg-primary px-4 py-2">VIEW PIECE</span>
+</div>
+</div>
+<div class="bg-surface-container relative overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A delicate fine line botanical tattoo of a peony flower on a shoulder. The lines are incredibly thin and precise. The photo is high contrast with a focus on the artistry and detail. Background is soft and dark." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjJcMTNHtUE3FhSyllBCuJcpZjAOudTvuEemSN3lwv99oujaVSluOj2CHjMWfcFJbqVJrdW9XM-09MDKGrOgwQ0wR0T2GqAKtMOpJBAop8Ohqf6eJw8g4w8-R173R0K74WbND7AN6hz--n4JJmhfH2DemL2Hw47zmWC6x7XWzBzMnKOVSleWQYHVjU7N5TqjNG5Hk8zRLzzswP_KoMEwWIxLeIhf1Qb2lRSxhWOrmnAyBGdoO38tK-tnL0Mf2tlNlwZqFr2pF48w0"/>
+</div>
+<div class="bg-surface-container masonry-item-wide relative overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A large, bold back piece tattoo featuring a traditional Japanese dragon in high-contrast black and grey wash. The artwork spans the entire back with dramatic composition. Studio setting, professional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChLfL9RwaIuI3aj021AdTxeWmdPElni4mdEUI5NYtTuB1Re2OSupRXOQDAdhrPitta42gRGXcFkII_1qiv6WWEvjJAMbYKjpxXF6e3wVAP68hyywHdS7IOhlg5RlPDzk1uXnVWMlDghbyBXOnYnScudNUOqfoFcqOyuzuJQJNrGxaNMnVZ3GoSDlFsPnZ92sLhSWd3GBfgMVcMVQosstCHEnqpog8eYdumDcOvOgmjT_8fqd27CcpA49ixlgN4QWc3XXbjShoJEVg"/>
+</div>
+<div class="bg-surface-container relative overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Macro shot of a hyper-realistic eye tattoo on a calf. The detail in the iris and skin pores is exceptional. High-end tattoo artistry showcase, monochromatic palette with sharp gold lighting reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3rpnj6RhHPXhiNEp84gGcxVZihTUzUW5zGPjr9UJJzC7QFBeoCaJojBMN-4U9YuxjeGA9633vPB1-BFI_PyUJoIUFi690GLezJXavDTlsx4aAa0njpQhFKSsJxpA34XXGOc1shcP54kxrSdLR6eev7ABGdKvw9SVCPoIof_cEWQk4oKPX0xUIgwZaNI-4FIvG1iHDPXoh0u1HlTdYnHv3K9NQUnY-cKUtMHFY8m5FkVVR1uDyYeA6ECsq0swk_rQTE_FOTo9SPdA"/>
+</div>
+<div class="bg-surface-container masonry-item-tall relative overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="An ornamental sternum tattoo with symmetrical filigree and jewelry-inspired patterns. The design is elegant and feminine, executed with perfect precision. Dark, moody editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs7U6-_0DgOdoDFfohVjOzNU6an0QvkMDYHC8MhSbYiHYg48HlEwFEO1PP0Or16FyfJBJIZXjW8RoUSU0mkjd7mubfy-LdEigKs5PiKcwgYUTCRnXRGxRFNhe49mmLuolOZQIoWlGb8MmDBTUlA1VsrIwlhZ9F-VvIVBLMFT8kyjxmF74D_m41u3WICyJaolZykwLEBg_JF3Am13ZiQm3TC9SVwwUZIcC5LebVfaB0NQGlN7rZ_q3JB28jibmHF8cRy7lckQ5Z0zw"/>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-32 bg-surface-container-high" id="services">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-20">
+<span class="font-label-sm text-label-sm text-primary tracking-widest">SERVICES</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mt-4">Studio Offerings</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Service Card 1 -->
+<div class="p-10 bg-background ghost-border hover:bg-surface-container transition-all duration-300 group">
+<div class="font-headline-md text-headline-md mb-6 flex justify-between items-center">
+                            Custom Tattoos
+                            <span class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform">brush</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Fully bespoke designs tailored to your anatomy and narrative. From concept sketches to the final ink.</p>
+<div class="dotted-divider mb-8"></div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm">STARTING FROM</span>
+<span class="font-headline-md text-headline-md text-primary">$300</span>
+</div>
+</div>
+<!-- Service Card 2 -->
+<div class="p-10 bg-background ghost-border hover:bg-surface-container transition-all duration-300 group">
+<div class="font-headline-md text-headline-md mb-6 flex justify-between items-center">
+                            Cover-ups
+                            <span class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform">auto_fix_high</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Transforming past decisions into new masterpieces. We specialize in advanced cover-up techniques and redesigns.</p>
+<div class="dotted-divider mb-8"></div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm">CONSULTATION</span>
+<span class="font-headline-md text-headline-md text-primary">FREE</span>
+</div>
+</div>
+<!-- Service Card 3 -->
+<div class="p-10 bg-background ghost-border hover:bg-surface-container transition-all duration-300 group">
+<div class="font-headline-md text-headline-md mb-6 flex justify-between items-center">
+                            Consultations
+                            <span class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform">forum</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">One-on-one sessions with our artists to discuss placement, style, and long-term vision for your collection.</p>
+<div class="dotted-divider mb-8"></div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm">HOURLY RATE</span>
+<span class="font-headline-md text-headline-md text-primary">$200</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Process Section -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-4 sticky top-32 h-fit">
+<span class="font-label-sm text-label-sm text-primary tracking-widest">THE JOURNEY</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mt-4">From Vision to Vessel</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-8 max-w-xs">
+                        Every masterpiece undergoes a disciplined transformation. We guide you through each stage with absolute transparency and care.
+                    </p>
+</div>
+<div class="md:col-start-6 md:col-span-7 space-y-24">
+<div class="flex gap-8 group">
+<div class="font-headline-xl text-[120px] text-outline-variant/20 leading-none group-hover:text-primary/20 transition-colors duration-500">01</div>
+<div class="pt-8">
+<h3 class="font-headline-md text-headline-md mb-4 uppercase tracking-wider">Consultation</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">We align our creative vision with your personal intent, discussing style, sizing, and long-term placement.</p>
+</div>
+</div>
+<div class="flex gap-8 group">
+<div class="font-headline-xl text-[120px] text-outline-variant/20 leading-none group-hover:text-primary/20 transition-colors duration-500">02</div>
+<div class="pt-8">
+<h3 class="font-headline-md text-headline-md mb-4 uppercase tracking-wider">The Design</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Artists draft a digital or hand-drawn concept, iterating until the piece resonates with the soul of the collector.</p>
+</div>
+</div>
+<div class="flex gap-8 group">
+<div class="font-headline-xl text-[120px] text-outline-variant/20 leading-none group-hover:text-primary/20 transition-colors duration-500">03</div>
+<div class="pt-8">
+<h3 class="font-headline-md text-headline-md mb-4 uppercase tracking-wider">The Ink</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">A ritual of permanence executed in a sterile, luxury environment with industry-leading machinery and pigments.</p>
+</div>
+</div>
+<div class="flex gap-8 group">
+<div class="font-headline-xl text-[120px] text-outline-variant/20 leading-none group-hover:text-primary/20 transition-colors duration-500">04</div>
+<div class="pt-8">
+<h3 class="font-headline-md text-headline-md mb-4 uppercase tracking-wider">Aftercare</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Healing is half the art. We provide premium recovery kits and detailed guidance to ensure your legacy lasts forever.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact & FAQ Section -->
+<section class="py-32 bg-surface-container-lowest border-t border-outline-variant/20" id="contact">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24">
+<!-- FAQ Accordion -->
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-12">Inquiries</h2>
+<div class="space-y-4">
+<details class="group bg-surface-container px-8 py-6 ghost-border cursor-pointer transition-all duration-300" open="">
+<summary class="list-none flex justify-between items-center font-headline-md text-headline-md uppercase tracking-tight">
+                                How do I book an appointment?
+                                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4 pt-4 border-t border-outline-variant/20">
+                                Direct bookings are handled via our online form. Select your preferred artist, describe your concept, and attach reference images. We respond within 48 hours.
+                            </p>
+</details>
+<details class="group bg-surface-container px-8 py-6 ghost-border cursor-pointer transition-all duration-300">
+<summary class="list-none flex justify-between items-center font-headline-md text-headline-md uppercase tracking-tight">
+                                What is the studio's hourly rate?
+                                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4 pt-4 border-t border-outline-variant/20">
+                                Our rates vary by artist expertise, starting at $200/hr. Full-day sessions are available at a discounted flat rate.
+                            </p>
+</details>
+<details class="group bg-surface-container px-8 py-6 ghost-border cursor-pointer transition-all duration-300">
+<summary class="list-none flex justify-between items-center font-headline-md text-headline-md uppercase tracking-tight">
+                                Do you accept walk-ins?
+                                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4 pt-4 border-t border-outline-variant/20">
+                                We are primarily appointment-only to maintain the sanctity of our artists' focus. Follow our social media for rare "Flash Day" walk-in events.
+                            </p>
+</details>
+</div>
+</div>
+<!-- Booking Info -->
+<div class="space-y-12">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg">Secure Your Legacy</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<div class="font-label-sm text-label-sm text-primary uppercase mb-4 tracking-widest">Studio Address</div>
+<address class="not-italic font-body-lg text-body-lg">
+                                44 Golden Row, Creative District<br/>
+                                London, EC1A 4HQ
+                            </address>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-primary uppercase mb-4 tracking-widest">Atelier Hours</div>
+<ul class="font-body-lg text-body-lg">
+<li>Tue — Sat: 11:00 - 19:00</li>
+<li>Sun — Mon: Closed</li>
+</ul>
+</div>
+</div>
+<div class="bg-surface-container p-8 ghost-border">
+<form class="space-y-6">
+<div>
+<label class="font-label-sm text-label-sm block mb-2 uppercase">Full Name</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-all p-0 pb-2" type="text"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm block mb-2 uppercase">Email Address</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-all p-0 pb-2" type="email"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm block mb-2 uppercase">Project Brief</label>
+<textarea class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-all p-0 pb-2 resize-none" rows="3"></textarea>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 font-label-sm text-label-sm uppercase tracking-widest hover:bg-primary-fixed-dim transition-all">Submit Inquiry</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-16 bg-surface-container-lowest border-t border-outline-variant/20">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center md:text-left">
+<div>
+<div class="text-headline-md font-headline-md text-primary mb-6">Ink &amp; Gilt</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs mx-auto md:mx-0">Dedicated to the mastery of permanent art and the preservation of sacred skin rituals.</p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-sm text-label-sm uppercase text-primary mb-2">Navigation</h4>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Health &amp; Safety</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Aftercare Guide</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-sm text-label-sm uppercase text-primary mb-2">Social</h4>
+<div class="flex justify-center md:justify-start gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">camera_enhance</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">play_circle</span></a>
+</div>
+<div class="mt-8 font-label-sm text-label-sm text-on-surface-variant/50">
+                    © 2024 Ink &amp; Gilt Studio. Sacred Craft. Permanent Art.
+                </div>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and subtle scroll effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            // Select all sections to animate on scroll
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+                observer.observe(section);
+            });
+
+            // Smooth scroll for nav links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body></html>
